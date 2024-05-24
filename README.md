@@ -26,3 +26,9 @@ python app.py
 ```zsh
 python3 app.py
 ```
+
+## Running tests
+
+```zsh
+python -m unittest -v test_app.py
+```
