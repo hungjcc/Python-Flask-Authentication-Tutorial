@@ -8,7 +8,6 @@ class AuthenticationTestCase(BaseTestCase):
             data=dict(username=self.USERNAME, password=self.PASSWORD, submit='Register'),
             follow_redirects=True
         )
-        print(response.data)  # Debugging print
 
         self.assertEqual(response.status_code, 200)
         user = User.query.filter_by(username=self.USERNAME).first()
@@ -24,7 +23,6 @@ class AuthenticationTestCase(BaseTestCase):
             data=dict(username=self.USERNAME, password=self.PASSWORD, submit='Login'),
             follow_redirects=True
         )
-        print(response.data)  # Debugging print
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Hello you are logged in.', response.data)
@@ -35,7 +33,6 @@ class AuthenticationTestCase(BaseTestCase):
             data=dict(username='nonexistent', password='wrongpassword', submit='Login'),
             follow_redirects=True
         )
-        print(response.data)  # Debugging print
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Login Page', response.data)

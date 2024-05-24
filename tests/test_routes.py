@@ -5,7 +5,7 @@ from app import db, User
 class RoutesTestCase(BaseTestCase):
     def test_dashboard_access_without_login(self):
         response = self.app.get('/dashboard', follow_redirects=True)
-        print(response.data)  # Debugging print
+
         self.assertIn(b'Login Page', response.data)
 
     def test_dashboard_access_with_login(self):
@@ -20,6 +20,6 @@ class RoutesTestCase(BaseTestCase):
         )
 
         response = self.app.get('/dashboard', follow_redirects=True)
-        print(response.data)  # Debugging print
+
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Hello you are logged in.', response.data)
