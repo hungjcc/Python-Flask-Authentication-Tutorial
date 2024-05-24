@@ -27,8 +27,19 @@ python app.py
 python3 app.py
 ```
 
-## Running tests
+## Running tests using pytest
 
+##### Run all tests:
 ```zsh
-python -m unittest -v test_app.py
+pytest tests/
+```
+
+##### Run all tests with details:
+```zsh
+pytest -v tests/
+```
+
+##### Run particular test file:
+```zsh
+pytest -v tests/<filename>
 ```
