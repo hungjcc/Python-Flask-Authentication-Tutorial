@@ -1,12 +1,8 @@
 from tests.test_setup import BaseTestCase
 from app import db, User
-from flask_bcrypt import generate_password_hash
+
 
 class RoutesTestCase(BaseTestCase):
-    USERNAME = 'testuser'
-    PASSWORD = 'testpassword'
-    HASHED_PASSWORD = generate_password_hash(PASSWORD).decode('utf-8')
-
     def test_dashboard_access_without_login(self):
         response = self.app.get('/dashboard', follow_redirects=True)
         print(response.data)  # Debugging print

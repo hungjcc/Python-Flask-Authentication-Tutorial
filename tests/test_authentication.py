@@ -1,12 +1,7 @@
 from tests.test_setup import BaseTestCase
 from app import db, User
-from flask_bcrypt import generate_password_hash
 
 class AuthenticationTestCase(BaseTestCase):
-    USERNAME = 'testuser'
-    PASSWORD = 'testpassword'
-    HASHED_PASSWORD = generate_password_hash(PASSWORD).decode('utf-8')
-
     def test_register(self):
         response = self.app.post(
             '/register',

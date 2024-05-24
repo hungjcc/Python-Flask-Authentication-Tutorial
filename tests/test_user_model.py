@@ -1,12 +1,7 @@
 from tests.test_setup import BaseTestCase
 from app import db, User, load_user
-from flask_bcrypt import generate_password_hash
 
 class UserModelTestCase(BaseTestCase):
-    USERNAME = 'testuser'
-    PASSWORD = 'testpassword'
-    HASHED_PASSWORD = generate_password_hash(PASSWORD).decode('utf-8')
-
     def test_user_creation(self):
         user = User(username=self.USERNAME, password=self.HASHED_PASSWORD)
         db.session.add(user)
